@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function greet(age, city){
+            console.log(`Hi! I am ${this.name}, ${age} years old from ${city}.`)
+        }
+
+        let person = {name: 'Alice'}
+
+        greet.call(person, 20, 'Tianjin')
+        greet.apply(person, [20, 'Tianjin'])
+        let newGreet = greet.bind(person, 20)
+        newGreet('Nanchang')
+        
+    </script>
+</body>
+</html>

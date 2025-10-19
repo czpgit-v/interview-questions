@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let a = ['A', 'B', 'C'];
+        a.name = 'Hello';
+        for (let x in a) {
+            console.log(x); // '0', '1', '2', 'name'
+        }
+        for (let x of a) {
+            console.log(x); // 'A', 'B', 'C'
+        }
+
+        a.forEach((item, index, original) => {
+            console.log(item, index); // 'A' 0 ['A', 'B', 'C', name: 'Hello'] 'B' 1 ['A', 'B', 'C', name: 'Hello'] 'C' 2 ['A', 'B', 'C', name: 'Hello']
+        })
+
+        Object.keys(a).forEach((item, index, original) => {
+            console.log(item, index); // 0 0 ['0', '1', '2', 'name'] 1 1 ['0', '1', '2', 'name'] 2 2 ['0', '1', '2', 'name'] name 3 ['0', '1', '2', 'name']
+        })
+    </script>
+</body>
+
+</html>

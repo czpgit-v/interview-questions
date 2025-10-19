@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function doSomething() { }
+        doSomething.prototype.foo = "bar";
+
+        const doSomeInstancing = new doSomething();
+        doSomeInstancing.prop = "some value"; // 向对象添加一个属性
+        console.log(doSomeInstancing);
+
+        console.log(doSomething.prototype);
+        console.log(doSomething.prototype.constructor);
+        console.log(doSomeInstancing.constructor)
+
+
+        // 你如何声明函数并不重要；
+        // JavaScript 中的函数总有一个默认的
+        // 原型属性——有一个例外：
+        // 箭头函数没有默认的原型属性：
+        const doSomethingFromArrowFunction = () => { };
+        console.log(doSomethingFromArrowFunction.prototype);
+    </script>
+</body>
+
+</html>

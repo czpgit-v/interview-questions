@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置</title>
+    <body>
+        <script>
+            //函数作用域 (Function Scope) 或 全局作用域 (Global Scope)
+            function exampleVarScope() {
+            if (true) {
+                var x = 10; // x 是函数作用域
+                console.log(x); // 输出: 10
+            }
+            console.log(x); // 输出: 10 (在 if 块外部仍然可访问)
+            }
+            exampleVarScope();
+            // console.log(x); // 报错: x is not defined (在函数外部不可访问)
+            console.log(globalVar); // 输出: undefined (变量提升)
+            var globalVar = "I'm global"; // 全局作用域
+            var globalVar2
+            console.log(globalVar2); // 输出: undefined (变量提升)
+            globalVar2 = "I'm also global"; // 赋值后可访问     
+            console.log(globalVar2); // 输出: I'm also global
+
+
+            
+            // 块作用域 (Block Scope) let 和 const
+            const exampleLetScope = () => {
+                if (true) {
+                    let y = 20; // y 是块级作用域
+                    console.log(y); // 输出: 20
+                }
+                // console.log(y); // 报错: y is not defined (y 在 if 块外部不可访问)
+                }
+                exampleLetScope();
+
+                for (let i = 0; i < 3; i++) {
+                // i 在每次循环迭代中都是一个新的变量，并且只在循环体内部有效
+                console.log(i); // 输出: 0, 1, 2
+            }
+            // console.log(i); // 报错: i is not defined
+
+
+            if (true) {
+                const PI = 3.14159; // PI 是块级作用域
+                console.log(PI); // 输出: 3.14159
+            }
+            // console.log(PI); // 报错: PI is not defined
+
+            const person = { name: 'Alice', age: 30 };
+            person.age = 31; // 允许，修改了对象的属性
+            console.log(person); // 输出: { name: 'Alice', age: 31 }
+
+            // person = { name: 'Bob' }; // 报错: TypeError: Assignment to constant variable. (不能重新赋值整个对象)
+
+            const numbers = [1, 2, 3];
+            numbers.push(4); // 允许，修改了数组的元素
+            console.log(numbers); // 输出: [1, 2, 3, 4]
+
+            // numbers = [5, 6]; // 报错: TypeError: Assignment to constant variable. (不能重新赋值整个数组)
+
+
+            // console.log([...[1,2], 1]);
+        </script>
+       </script>
+    </body>
+</html>

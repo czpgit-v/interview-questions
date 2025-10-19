@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function coloring(){
+            let r = Math.floor(Math.random() * 255)
+            let g = Math.floor(Math.random() * 255)
+            let b = Math.floor(Math.random() * 255)
+            document.body.style.background = `rgb(${r},${g},${b})`
+         }
+        /* function throttle(fn, delay){
+            let last = 0
+            return function(...args){
+                const now = Date.now()
+                if(now - last >= delay){
+                    last = now
+                    fn.apply(this, args)
+                }
+            }
+        } */
+
+        function throttle(fn, delay){
+            let timer = null
+            return function(...args){
+                if(!timer){
+                    timer = setTimeout(()=>{
+                        timer = null
+                        fn.apply(this, args)
+                    }, delay)
+                }
+            }
+        }
+       
+
+        window.addEventListener('resize', throttle(coloring, 1000))
+    </script>
+</body>
+</html>

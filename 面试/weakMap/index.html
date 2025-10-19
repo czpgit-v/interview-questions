@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const weakMap = new WeakMap();
+        const map = new Map();
+
+        let obj = { name: 'Jerry' };
+        weakMap.set(obj, 'student');
+        map.set(obj, 'student');
+
+        console.log(weakMap.get(obj)); // "student"
+        console.log(map.get(obj)); // "student"
+
+        obj = null; // 移除对对象的引用,但是map中一直有对obj的引用，所以不会被回收
+   
+        
+        for (let [key, value] of map.entries()) {
+            console.log(key, value)  //{name: 'Jerry'}  'student'
+            key.name = 'Tom'
+            obj = key
+        }
+        console.log(weakMap.get(obj)); // "student"
+        console.log(map.get(obj)); // "student"
+        console.log(obj)  //{name: 'Tom'}
+        for (let [key, value] of map.entries()) {
+            console.log(key, value)  //{name: 'Tom'} 'student'
+        }
+
+    </script>
+</body>
+
+</html>

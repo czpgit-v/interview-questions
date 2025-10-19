@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置</title>
+    <body>
+        <script>
+            //展开运算符
+            //字符串展开
+            const a = [..."abdefg"];
+            console.log(a); // 输出: ['a', 'b', 'd', 'e', 'f', 'g']
+            //函数调用
+            const myFunction = (x, y ,z) =>{
+                console.log(x, y, z);
+            }
+            const arr = [1, 2, 3];
+            myFunction(...arr); // 输出: 1 2 3
+            //对象
+            const obj1 = { a: 1, b: 2 };
+            const obj2 = { c: 3, d: 4 , ...obj1 };
+            console.log(obj2); // 输出: { c: 3, d: 4, a: 1, b: 2 }
+            obj1.a = 5; // 修改obj1的属性
+            console.log(obj2); // 输出: { c: 3, d: 4, a: 1, b: 2 }，obj2的a属性仍然是1，因为展开运算符在创建obj2时复制了obj1的属性值，而不是引用。
+            const copyObj = { ...obj1 }; // 浅拷贝
+            console.log(copyObj); // 输出: { a: 5, b: 2}
+        
+            //剩余参数
+            const restFunction = (a, ...args) => {
+                console.log(a, args);
+            }
+            restFunction(1, 2, 3, 4); // 输出: 1 [2, 3, 4]
+        </script>
+    </body>
+</html>

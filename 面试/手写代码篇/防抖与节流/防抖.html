@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <input type="text">
+</head>
+
+<body>
+    <script>
+        function debounce(fn, delay){
+            let timer = null
+            return function(...args){
+                clearTimeout(timer)
+                timer = setTimeout(()=>{
+                    console.log(args)
+                    fn.apply(this, args)
+                }, delay)
+            }
+        }
+
+        function onInput(e){
+            console.log(e.target.value)
+        }
+        const debounceInput = debounce(onInput, 500)
+        console.log(debounceInput)
+
+        document.querySelector('input').addEventListener('input', debounceInput)
+
+        /* function debounce(fn, delay, immediate = false) {
+            let timer = null
+            return function (...args) {
+                const context = this
+                const callNow = immediate && !timer
+                clearTimeout(timer)
+                timer = setTimeout(() => {
+                    timer = null
+                    if (!immediate) fn.apply(context, args)
+                }, delay)
+                if (callNow) fn.apply(context, args)
+            }
+        }
+
+        window.addEventListener('click', debounce(() => {
+            console.log('首次点击立即触发');
+        }, 500, true)); */
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+
+       /*  function myNew(Constructor, ...args){
+            //创建一个新对象
+            let obj = {}
+            //将新对象的原型指向构造函数的prototype
+            Object.setPrototypeOf(obj, Constructor.prototype)
+            obj.info()  //我是undefined, 我今年undefined岁
+            //使用实参执行构造函数，并将新对象设置为函数中的this
+            const result = Constructor.apply(obj, args)
+            //如果构造函数返回对象，则用它，否则用obj
+            return (typeof result === 'object' && result !== null) ? result : obj
+            
+        } */
+
+
+        function myNew(Constructor, ...args){
+            const obj = {}
+            Object.setPrototypeOf(obj, Constructor.prototype)
+            const result = Constructor.apply(obj, args)
+            return typeof result === 'object' && result !== null ? result : obj
+        }
+
+        function Person(name, age) {
+            this.name = name
+            this.age = age
+        }
+        Person.prototype.info = function(){
+            console.log(`我是${this.name}, 我今年${this.age}岁`)
+        }
+
+        let person = new myNew(Person, '孙悟空', '1000')
+        person.info()
+
+
+        function hello(age){
+            console.log(`${this.name}, ${age}`)
+        }
+        let dog = {name: '旺财'};
+        hello.call(dog, 18)
+
+        var name = 'eee'
+        var obj = {
+            name: 'qqq',
+            b: ()=>{
+                console.log(this.name)
+            },
+            a: function(){
+                console.log(this.name)
+            }
+        }
+        obj.a()
+        obj.b()
+
+        
+        
+    </script>
+</body>
+
+</html>

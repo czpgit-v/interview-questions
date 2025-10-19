@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* function myInstanceof(left, right){
+            
+            let proto = Object.getPrototypeOf(left)  // 获取对象的原型
+            let protoType = right.prototype // 获取构造函数的 prototype 对象
+            while(true){
+                if(!proto) return false
+                if(proto === protoType) return true
+                proto = Object.getPrototypeOf(proto) 
+            }
+
+        }
+
+        let ans = myInstanceof([], Object) 
+        console.log(ans)*/
+
+        function myInstanceof(left, right){
+            let proto = Object.getPrototypeOf(left)
+            let protoType = right.prototype
+            while(true){
+                if(!proto) return false
+                if(proto === protoType) return true
+                proto = Object.getPrototypeOf(proto)
+            }
+        }
+        console.log(myInstanceof([], Array))
+        
+        /* 
+
+        let arr = [1, [2, 3], 4]
+        console.log(String(arr))  //1,2,3,4
+        console.log(arr.toString())  //1,2,3,4
+        console.log(JSON.stringify(arr))  //[1,[2,3],4]
+        console.log(Boolean("")) //false
+        console.log(Boolean(" ")) //true
+        console.log(Number(""))  //0
+        console.log(Number(" ")) //0
+        console.log(0 || 2)
+        console.log(1 && 0)
+        console.log(Object.is(-0, +0))
+        console.log({1: 'ss'}.valueOf())
+        console.log([1, 2].valueOf())
+        let obj = {
+            name: 'czp',
+            age: 18,
+            gender: 'male'
+        }
+        console.log(Object.keys(obj)) //['name', 'age', 'gender']
+        let map = new Map([['name', 'czp'], ['age', 18]])
+        console.log(map.values()) //MapIterator {'czp', 18}
+        console.log(...map.values()) //czp 18
+        console.log([...map.values()]) //[czp, 18] */
+
+        // console.log(typeof null)
+    </script>
+</body>
+</html>

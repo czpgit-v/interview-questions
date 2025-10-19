@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置</title>
+    <body>
+        <script>
+            const arr = [1, 2, 2, 3, 4, 4, 5];
+            const obj = arr.reduce((acc, curr) => {
+            acc[curr] = true;
+            return acc;
+            }, {});
+            console.log(obj); // 输出: { '1': true, '2': true, '3': true, '4': true, '5': true }
+
+            const keys = Object.keys(obj);
+            console.log(keys); // 输出: ['1', '2', '3', '4', '5']
+
+            const fruits = ['apple', 'banana', 'orange'];
+            const arrayKeys = Object.keys(fruits);
+            console.log(arrayKeys); // 输出: ['0', '1', '2']
+
+            const scores = { math: 90, science: 85, history: 92 };
+            console.log(scores['math'])
+
+            Object.keys(scores).forEach(key => {
+            console.log(`${key}: ${scores[key]}`);
+            });
+            /*
+            输出:
+            math: 90
+            science: 85
+            history: 92
+            */
+
+            // 获取所有分数
+            const allScores = Object.keys(scores).map(key => scores[key]);
+            console.log(allScores); // 输出: [90, 85, 92]
+
+            const a = {1: 1, '1':1}
+            console.log(a); // 输出: { '1': 1 } (JavaScript 中字符串键是唯一的，数字键会被转换为字符串)
+
+
+            const arr3 = [
+            { id: 1, name: 'A' },
+            { id: 2, name: 'B' },
+            { id: 1, name: 'C' }
+            ];
+            console.log(arr3.map(item => [item.id, item])); // [[1, { id: 1, name: 'A' }], [2, { id: 2, name: 'B' }], [1, { id: 1, name: 'C' }]]
+            console.log(new Map(arr3.map(item => [item.id, item]))); // Map(2) { 1 => { id: 1, name: 'C' }, 2 => { id: 2, name: 'B' } }
+            console.log(new Map(arr3.map(item => [item.id, item])).values()); // MapIterator { { id: 1, name: 'C' }, { id: 2, name: 'B' } }
+            let tmpMap = new Map(arr3.map(item => [item.id, item]))
+            console.log(tmpMap)
+            console.log(tmpMap.values())
+            console.log(...tmpMap.values())
+            console.log([...tmpMap.values()])
+            // const uniqueArr = [tmpMap.values()];
+            // console.log(uniqueArr); // [{ id: 1, name: 'C' }, { id: 2, name: 'B' }]
+
+
+        
+        </script>
+    </body>
+</html>

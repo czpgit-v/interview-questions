@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        /*  function myPromiseAll(promises) {
+             return new Promise((resolve, reject) => {
+                 if (!Array.isArray(promises)) reject(new TypeError('must be an array'))
+                 if (promises.length === 0) resolve([])
+                 let result = []
+                 let n = 0
+                 promises.forEach((item, index) => {
+                     Promise.resolve(item).then(value => {
+                         result[index] = value
+                         n++
+                         if (n === promises.length) {
+                             resolve(result)
+                         }
+                     }, reason => {
+                         reject(reason)
+                     })
+ 
+                 });
+             })
+         } */
+
+        function myPromiseAll(promises) {
+            return new Promise((resolve, reject) => {
+                if (!Array.isArray(promises)) {
+                    reject(new TypeError('must be an array'))
+                }
+                if (promises.length === 0) resolve([])
+                let result = []
+                let len = 0
+                promises.forEach((item, index) => {
+                    Promise.resolve(item).then(value => {
+                        result[index] = value
+                        if (++len === promises.length) resolve(result)
+                    }, reason => {
+                        reject(reason)
+                    })
+                });
+            })
+        }
+
+        myPromiseAll([
+            Promise.resolve('A'),
+            Promise.resolve('B'),
+            Promise.resolve('C')
+        ]).then(res => console.log('成功:', res));
+
+        myPromiseAll([
+            delayReject(0, 1),
+            Promise.reject('出错'),
+            Promise.resolve(3)
+        ]).then(res => console.log('成功:', res))
+            .catch(err => console.log('失败:', err));
+
+        /* setTimeout(function () {
+            myPromiseAll({}).then(res => console.log('成功:', res))
+                .catch(err => console.log('失败:', err));
+        }, 0) */
+
+        function delayReject(ms, reason) {
+            return new Promise((_, reject) => {
+                setTimeout(() => reject(reason), ms);
+            });
+        }
+    </script>
+</body>
+
+</html>
